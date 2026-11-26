@@ -6,58 +6,56 @@ const perguntas = [
     "Quanto é 8 x 2?",
     "Quanto é 20 / 4?",
     "Quanto é 10 + 10?",
- "Quanto é 5 x 5?"
+    "Quanto é 5 x 5?"
 ]
+
+const gabarito = ["15", "16", "5", "20", "25"]
 
 function jogar() {
     let pontos = 0
     let respostas = []
 
-    // Faz as perguntas
+    console.log("===== QUIZ DE MATEMATICA =====")
+
     for (let i = 0; i < perguntas.length; i++) {
         respostas[i] = prompt(perguntas[i] + " ")
     }
 
-    // Confere as respostas
     let i = 0
 
     while (i < perguntas.length) {
-
         switch (respostas[i] == gabarito[i]) {
             case true:
-                console.log("Acertou!")
-                pontos++
+                console.log("certa resposta")
+                pontos = pontos + 1
                 break
 
             case false:
-                console.log("Errou!")
+                console.log("Não foi dessa vez")
                 break
         }
 
         i++
     }
 
-    // Mostra o resultado
     const mostrarResultado = () => {
-        console.log("Você fez " + pontos + " pontos!")
+        console.log("Voce fez " + pontos + " pontos")
 
         if (pontos >= 3) {
-            console.log("Parabéns!")
+            console.log("boa,continue assim ")
         } else {
-            console.log("Continue estudando!")
+            console.log("tenta da proxima vez")
         }
     }
 
     mostrarResultado()
 }
 
-// Respostas corretas
-const gabarito = ["15", "16", "5", "20", "25"]
-
-// Pergunta se quer jogar novamente
 let continuar
 
 do {
     jogar()
-    continuar = prompt("Quer jogar novamente? (sim/nao) ")
+    continuar = prompt("quer jogar novamente?? (sim/nao) ")
 } while (continuar == "sim")
+
+console.log("Fim do jogo")
