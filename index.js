@@ -37,7 +37,7 @@ function jogar() {
 
         i++
     }
-
+    
     const mostrarResultado = () => {
         console.log("Voce fez " + pontos + " pontos")
 
@@ -46,16 +46,13 @@ function jogar() {
         } else {
             console.log("tenta da proxima vez")
         }
+        
     }
-
     mostrarResultado()
 }
-
 let continuar
-
 do {
     jogar()
     continuar = prompt("quer jogar novamente?? (sim/nao) ")
 } while (continuar == "sim")
-
 console.log("Fim do jogo")
